@@ -12,8 +12,6 @@
   (pushnew script-directory asdf:*central-registry* :test #'equal)
   (defparameter cl-user::*lrcc-root* script-directory))
 
-;; Prefer ql:quickload (fetches missing dependencies automatically);
-;; fall back to plain ASDF if quicklisp isn't installed.
 (handler-case
     (if (find-package :quicklisp)
         (uiop:symbol-call :ql :quickload :literisc :silent t)
